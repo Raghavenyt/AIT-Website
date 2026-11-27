@@ -1,103 +1,70 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta name="google-site-verification" content="b8MUqXZfQpc3DAYqzKF3wSHL8fbflSDP76FgNzLKZh4" />
   <meta charset="utf-8" />
-  <title>AI Tools — Discover AI Apps</title>
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AIT — AI Toolbox</title>
+  <meta name="description" content="AIT - Discover and bookmark AI tools by purpose" />
+  <!-- External stylesheet -->
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="header">
-    <div class="logo">
-      <div class="logo-icon">🤖</div>
-      <div class="logo-text">
-        <span class="logo-main">AI Tools</span>
-        <span class="logo-sub">Your AI toolbox on web</span>
+  <div class="app">
+    <header>
+      <div class="logo" aria-hidden="true">
+        <!-- Hammer SVG (simple) -->
+        <img src = "logo.jpeg">
+      </div>
+      <div class="title">
+        <h1>AIT</h1>
+        <p>AI Toolbox — discover & bookmark tools</p>
+      </div>
+      <div style="margin-left:auto"></div>
+    </header>
+
+    <div class="top-actions">
+      <div class="search" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.35-4.35" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <input id="searchInput" placeholder="Search tools or categories..." />
+        <button class="action-btn" id="openFavs">Favorites</button>
       </div>
     </div>
 
-    <nav class="nav">
-      <a href="#tools">Tools</a>
-      <a href="#add-tool">Add Tool</a>
-      <a href="#about">About</a>
-    </nav>
-  </header>
+    <section class="grid" id="categoryGrid" aria-label="Categories">
+      <!-- Cards injected by JS -->
+    </section>
 
-  <main class="container">
-    <section class="hero">
-      <h1>Discover the best AI tools in one place</h1>
-      <p>Search, filter, and explore AI tools for writing, images, code, and more.</p>
+    <div class="fav-bar" id="favBar" aria-live="polite">
+      <!-- Favorite chips -->
+    </div>
 
-      <div class="search-bar">
-        <input id="search-input" type="text" placeholder="Search tools (e.g. chat, image, code)..." />
-        <select id="category-filter">
-          <option value="All">All Categories</option>
-          <option value="Writing & Chat">Writing & Chat</option>
-          <option value="Image Generation">Image Generation</option>
-          <option value="Speech to Text">Speech to Text</option>
-          <option value="Productivity">Productivity</option>
-          <option value="Code & Dev">Code & Dev</option>
-        </select>
-        <button id="search-btn">Search</button>
+    <footer>
+      <small>Built by TNYV ❤️.</small>
+    </footer>
+  </div>
+
+  <!-- Overlay modal for tools -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <div class="modal-head">
+        <h2 id="modalTitle">Category</h2>
+        <div>
+          <button class="action-btn" id="closeModal">Close</button>
+        </div>
       </div>
-    </section>
 
-    <section id="tools" class="tools-section">
-      <div class="section-header">
-        <h2>AI Tools</h2>
-        <span id="tools-count" class="badge">0 tools</span>
+      <div style="margin-top:8px; display:flex; gap:8px; align-items:center;">
+        <input id="toolFilter" placeholder="Filter tools in this category..." style="flex:1; padding:8px; border-radius:10px; border:1px solid rgba(0,0,0,0.06)" />
       </div>
-      <div id="tools-list" class="tools-grid"></div>
-      <p id="empty-state" class="empty-state" hidden>No tools found. Try a different search or category.</p>
-    </section>
 
-    <section id="add-tool" class="add-tool-section">
-      <h2>Submit a new AI tool</h2>
-      <form id="add-tool-form" class="tool-form">
-        <div class="form-group">
-          <label for="tool-name">Tool Name</label>
-          <input id="tool-name" type="text" required />
-        </div>
+      <div class="tools" id="toolsList" style="margin-top:12px;">
+        <!-- Tools injected here -->
+      </div>
+    </div>
+  </div>
 
-        <div class="form-group">
-          <label for="tool-category">Category</label>
-          <select id="tool-category" required>
-            <option value="">Select category</option>
-            <option value="Writing & Chat">Writing & Chat</option>
-            <option value="Image Generation">Image Generation</option>
-            <option value="Speech to Text">Speech to Text</option>
-            <option value="Productivity">Productivity</option>
-            <option value="Code & Dev">Code & Dev</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="tool-website">Website URL</label>
-          <input id="tool-website" type="url" placeholder="https://example.com" required />
-        </div>
-
-        <div class="form-group">
-          <label for="tool-description">Short Description</label>
-          <textarea id="tool-description" rows="3" required></textarea>
-        </div>
-
-        <button type="submit">Add Tool</button>
-        <p id="form-message" class="form-message"></p>
-      </form>
-    </section>
-
-    <section id="about" class="about-section">
-      <h2>About AI Tools</h2>
-      <p>
-        This is a simple full-stack demo site listing AI tools from a backend API.
-      </p>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <span>© <span id="year"></span> AI Tools. Built with ❤️.</span>
-  </footer>
-
+  <!-- App logic -->
   <script src="app.js"></script>
 </body>
 </html>
